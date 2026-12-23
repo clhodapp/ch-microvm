@@ -48,10 +48,8 @@
           inherit caisson;
         };
 
-        modules = lib: lib.caisson.mkModules ./modules;
-        configs = lib: lib.caisson.mkModules ./configs;
+        inherit (caisson.lib.caisson.defaultDirs ./.) modules configs pkgOverlays;
         pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
-        pkgOverlays = lib: lib.caisson.mkPkgOverlays ./pkg-overlays;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };
